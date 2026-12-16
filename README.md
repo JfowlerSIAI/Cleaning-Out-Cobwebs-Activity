@@ -26,7 +26,7 @@ The full model, its adaptations from Friedman's description, and acceptance case
 ### Running it locally
 
 Open `index.html` in a browser. There's no build step, installation, or server, and
-everything is local. Model tests run with Node: `node tests/model-tests.cjs`.
+everything is local. Model tests run with Node: `node tests/model-tests.cjs` and `node tests/behavior-tests.cjs`.
 
 ### License and Citation
 
