@@ -2,13 +2,14 @@
 
 **Product** — Cleaning Out Cobwebs, Friedman Economic Games, Proposal 25
 
-**Version** — Revised interactive lab, commit `6116a4c`, assessed 2026-12-18
+**Version** — Revised interactive lab, commit `6116a4c`, assessed 2026-12-18. Finding 2
+was fixed in PR #7 and rechecked on 2026-12-21.
 
 **Scope** — The activity in `index.html`, including optional panels and generated results.
 
-The review found two barriers to following the selected year. The tables use a faint
-tint as the only visible row marker. Pausing a replay can announce a different year
-from the one on screen. **Full Level AA conformance is not established.**
+The review found two barriers to following the selected year. One remains: the tables
+use a faint tint as the only visible row marker. The other, pausing a replay announcing
+a different year from the one on screen, is fixed. **Full Level AA conformance is not established.**
 
 ## Findings to reproduce
 
@@ -18,11 +19,9 @@ from the one on screen. **Full Level AA conformance is not established.**
    in Chromium's forced-colors mode. The year is available elsewhere in the playback
    controls. Add a visible non-color cue within each table, such as a “Current” marker
    in the row header, and check it with system colors enabled.
-2. **Pause feedback (4.1.3 Status Messages).** Complete the default 40 years, move
-   the slider to 2, run for one tick and pause. The slider reports “Year 3 of 40
-   computed” but `#announcement` says “Playback paused at year 40.” Use the displayed
-   year for this message. The status role is present. The problem is the information
-   delivered during review.
+2. **Pause feedback (4.1.3 Status Messages). Fixed in PR #7.** Pausing a replay now
+   announces the displayed year. Previously, after completing 40 years and replaying
+   from year 2, it said “Playback paused at year 40.” `tests/browser-tests.cjs` checks it.
 3. **Other readability limits.** Apply buy 50 and sell 50.1 with the other defaults.
    The two policy labels on the speculative chart overlap. Their baselines are about
    0.24 SVG units apart for 13-unit text. Both thresholds remain available in settings.
@@ -98,7 +97,7 @@ Grouped rows apply the stated result to each criterion in the range.
 | 3.3.4 | Error Prevention | AA | Not Applicable | No binding transactions, graded submission or deletion of stored user data. |
 | 4.1.1 | Parsing (2.1 only) | A | Supports | All 96 IDs in the expanded state were unique. Label and ARIA ID references resolved. This criterion was removed in 2.2. |
 | 4.1.2 | Name, Role, Value | A | Supports | Native buttons, spinbuttons, selects and disclosures expose names and states. Range exposes the current year and computed maximum. |
-| 4.1.3 | Status Messages | AA | Partially Supports | Polite status regions cover deliberate actions, errors, feedback and independent stops. Replay can announce the wrong year (finding 2). The year output also has implicit status semantics. Check announcement frequency with a screen reader. |
+| 4.1.3 | Status Messages | AA | Supports | Polite status regions cover deliberate actions, errors, feedback and independent stops. Pausing a replay announces the displayed year (finding 2, fixed in PR #7). The year output also has implicit status semantics. Check announcement frequency with a screen reader. |
 
 ## Additional WCAG 2.2 criteria
 
