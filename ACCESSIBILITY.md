@@ -2,23 +2,22 @@
 
 **Product** — Cleaning Out Cobwebs, Friedman Economic Games, Proposal 25
 
-**Version** — Revised interactive lab, commit `6116a4c`, assessed 2026-12-18. Finding 2
-was fixed in PR #7 and rechecked on 2026-12-21.
+**Version** — Revised interactive lab, commit `6116a4c`, assessed 2026-12-18. Findings 1
+and 2 were fixed afterwards and rechecked on 2026-12-21.
 
 **Scope** — The activity in `index.html`, including optional panels and generated results.
 
-The review found two barriers to following the selected year. One remains: the tables
-use a faint tint as the only visible row marker. The other, pausing a replay announcing
-a different year from the one on screen, is fixed. **Full Level AA conformance is not established.**
+The review found two barriers to following the selected year: a faint tint was the only
+visible row marker in the tables, and pausing a replay could announce a different year from
+the one on screen. Both are fixed. The activity meets every Level A and AA criterion tested,
+within the limits below. No screen reader was used.
 
 ## Findings to reproduce
 
-1. **Current row (1.4.1 Use of Color, 1.4.11 Non-text Contrast).** Step twice, then
-   choose Previous year. In both tables year 1 has `aria-current="true"`, but only
-   the fill changes visually. The pink against white measures 1.19 to 1 and disappears
-   in Chromium's forced-colors mode. The year is available elsewhere in the playback
-   controls. Add a visible non-color cue within each table, such as a “Current” marker
-   in the row header, and check it with system colors enabled.
+1. **Current row (1.4.1 Use of Color, 1.4.11 Non-text Contrast). Fixed 2026-12-21.** The
+   displayed year's row header now reads “Viewing” before the year in both tables, at
+   11.86 to 1, and the label stays visible in Chromium's forced-colors mode. Previously only
+   the fill changed, at 1.19 to 1. `tests/browser-tests.cjs` checks the label.
 2. **Pause feedback (4.1.3 Status Messages). Fixed in PR #7.** Pausing a replay now
    announces the displayed year. Previously, after completing 40 years and replaying
    from year 2, it said “Playback paused at year 40.” `tests/browser-tests.cjs` checks it.
@@ -65,13 +64,13 @@ Grouped rows apply the stated result to each criterion in the range.
 | 1.3.2–1.3.3 | Meaningful Sequence, Sensory Characteristics | A | Supports | Each section reads in task order. Instructions identify controls and settings by name. Narrow layouts retain the slider label and named navigation buttons. |
 | 1.3.4 | Orientation | AA | Supports | Portrait and landscape layouts work without a lock. |
 | 1.3.5 | Identify Input Purpose | AA | Not Applicable | Inputs concern model settings and explanations, with no personal data fields. |
-| 1.4.1 | Use of Color | A | Partially Supports | See finding 1. Curves have patterns, labels, summaries and tabular equivalents. Boundary and error text explains the state. |
+| 1.4.1 | Use of Color | A | Supports | The displayed year's row is labelled “Viewing” as well as tinted (finding 1, fixed). Curves have patterns, labels, summaries and tabular equivalents. Boundary and error text explains the state. |
 | 1.4.2 | Audio Control | A | Not Applicable | Silent activity. |
 | 1.4.3 | Contrast (Minimum) | AA | Supports | Lowest measured text ratio was 5.33 to 1. See appendix. |
 | 1.4.4 | Resize Text | AA | Supports | Year review remained operable at the 200% equivalent. At 200% root size all controls remained reachable. See the native selector caveat in finding 3. |
 | 1.4.5 | Images of Text | AA | Supports | Body and graph labels use live text. The seal identifies the institution. |
 | 1.4.10 | Reflow | AA | Supports | At 320 CSS pixels with both disclosures and a guided question open, document width was 320. Two-dimensional tables scroll inside their own labelled regions. |
-| 1.4.11 | Non-text Contrast | AA | Partially Supports | Controls, focus rings and plot strokes contrast with their backgrounds. The current-row cue does not reach 3 to 1. See finding 1. |
+| 1.4.11 | Non-text Contrast | AA | Supports | Controls, focus rings and plot strokes contrast with their backgrounds. The row tint is faint, but the “Viewing” label carries the same information (finding 1, fixed). |
 | 1.4.12 | Text Spacing | AA | Supports | Applied 1.5 line height, 2 em paragraph spacing, 0.12 em letter and 0.16 em word spacing at 320 pixels. No new page overflow or loss of controls. See finding 3. |
 | 1.4.13 | Content on Hover or Focus | AA | Not Applicable | No author-provided popovers on hover or focus. |
 | 2.1.1–2.1.2 | Keyboard, No Keyboard Trap | A | Supports | Keyboard journey described above. Both table regions scroll with keys and Tab leaves each. |
@@ -138,4 +137,5 @@ Against white, the supply, demand, baseline, speculation, consumer/axis and poli
 strokes measure 7.00, 6.26, 14.17, 6.55, 7.00 and 4.65 respectively. The light grid
 is supplemental. Control borders measure at least 4.15 against adjacent panels,
 invalid borders 7.10 and focus outlines at least 12.94. The selected-row fill
-`#f3e8ed` against `#ffffff` measures 1.19. Text in that row still measures 12.01.
+`#f3e8ed` against `#ffffff` measures 1.19, so the row also carries a “Viewing” label, `#5c0025` on the fill, at 11.86.
+Other text in that row measures 12.01.

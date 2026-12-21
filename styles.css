@@ -132,6 +132,9 @@ output { font-variant-numeric: tabular-nums; background: #f3e8ed; padding: 0 0.5
 #trade-story { font-weight: 600; }
 #prompt-panel { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid #d4cbd0; }
 tr[aria-current="true"] { background: #f3e8ed; }
+/* The fill alone is too faint to find the displayed year, so its row header says so too. */
+tr[aria-current="true"] th::before { content: "Viewing "; color: #5c0025; font-size: 0.8rem; }
+tbody th { white-space: nowrap; }
 .table-scroll { max-height: 28rem; overflow: auto; }
 thead { position: sticky; top: 0; z-index: 1; }
 .draft-notice { border-left: 3px solid #9a4a00; padding: 0.75rem; background: #fff3e6; }

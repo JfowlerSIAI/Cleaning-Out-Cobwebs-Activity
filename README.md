@@ -4,7 +4,7 @@
 
 > **Status:** revised development version (November 2026), under review with David Friedman.
 > Audited against WCAG 2.2 AA in December 2026 ([ACCESSIBILITY.md](ACCESSIBILITY.md)).
-> One finding is still open: the tables mark the current year only with a faint tint.
+> It meets every Level A and AA criterion tested; screen readers were not tested.
 > Review notes for this revision are in [REVIEW.md](REVIEW.md).
 
 Explore delayed production responses and how speculation can change price and quantity cycles. Producers set this year's output from last year's price. Students compare the same market with and without a finite-cash speculator across converging, repeating, and diverging presets, stepping year by year or running continuously. This revision is experiment-first: presets and guided experiments up front, year-by-year review and replay, a complete-run button, playback speeds, policy guide lines, a wealth and cash chart, a matched-year comparison, CSV export, and a print view.

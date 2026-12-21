@@ -124,6 +124,12 @@ const { chromium } = require('playwright');
     assert.match(await text('wealth-summary'), /cash \$800/);
     assert.equal(await text('market-table'), completeData);
     assert.equal(await page.locator('#market-table tr[aria-current="true"]').getAttribute('data-year'), '1');
+    // The displayed year needs a visible cue besides its fill (WCAG 1.4.1, 1.4.11).
+    for (const id of ['market-table', 'finance-table']) {
+      const marked = await page.locator('#' + id + ' tbody th').evaluateAll(cells => cells
+        .filter(cell => getComputedStyle(cell, '::before').content.includes('Viewing')).map(cell => cell.textContent));
+      assert.deepEqual(marked, ['1']);
+    }
     const downloadReady = page.waitForEvent('download');
     await click('export');
     const download = await downloadReady;
